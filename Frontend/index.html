@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050c14">
+<title>ChainRank-AML | Financial Intelligence Platform</title>
+<link rel="preload" as="image" href="atrium.webp">
+<link rel="stylesheet" href="command.css">
+<link rel="stylesheet" href="immersive.css">
+</head>
+<body>
+<header>
+<button class="brand" data-go="Command Center"><i data-icon="bank"></i><span><strong>CHAINRANK-<span>AML</span></strong><small>FINANCIAL INTELLIGENCE PLATFORM</small></span></button>
+<nav id="top" aria-label="Main navigation"></nav>
+<div class="tools">
+<div class="search"><button aria-label="Search" id="searchBtn"><i data-icon="search"></i></button><input id="query" autocomplete="off" placeholder="Search Account / Transaction…" aria-label="Search accounts, transactions or chains"><div id="results" hidden></div></div>
+<button data-go="Recent Alerts" class="bell" aria-label="Recent alerts"><i data-icon="bell"></i><sup>5</sup></button>
+<button class="profile" data-go="Profile" aria-label="Profile and watchlist">P</button>
+</div>
+</header>
+<aside>
+<div id="menu"></div>
+<section class="system"><small>System Status</small><div id="services"></div></section>
+<button class="version" data-go="Settings">v1.0.0 &nbsp;·&nbsp; Simulation</button>
+</aside>
+<main>
+<section id="metrics" aria-label="Monitoring metrics"></section>
+<section id="atrium" aria-label="3D financial command center">
+<canvas id="lobby" tabindex="0" aria-label="Drag to change perspective, scroll to zoom, double click to recenter. Use arrow keys, plus, minus or Home."></canvas>
+<canvas id="light" aria-hidden="true"></canvas>
+<div id="picks"></div>
+<button id="callout" data-account="3924" aria-label="Investigate account 3924"></button>
+<div id="floorTools" hidden><strong id="routeName"></strong><button data-floor="0">CH-0842</button><button data-floor="1">CH-0917</button><button id="off" aria-label="Close floor trace">×</button></div>
+<div id="legend" aria-label="Highlight a layer">
+<button data-layer="normal"><i></i>Normal Transaction</button>
+<button data-layer="risk"><i></i>Suspicious Transaction</button>
+<button data-layer="high"><i data-icon="alert"></i>High Risk Account</button>
+<button data-layer="bank"><i data-icon="bank"></i>Bank / Financial Institution</button>
+</div>
+<div class="cam" id="cam">
+<button id="orbit" title="Open 360° district" aria-label="Open 360 degree banking district"><i data-icon="cube"></i><span>360°</span></button>
+<button id="motion" style="min-width:54px;justify-content:center">Play</button><button id="minus" title="Zoom out" aria-label="Zoom out">−</button><button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
+<button id="reset" aria-label="Reset view" title="Reset view"><i data-icon="reset"></i></button>
+<button id="focusScene" title="Expand command center" aria-label="Expand command center"><i data-icon="expand"></i></button>
+</div>
+</section>
+<section class="bottom" aria-label="Investigation dashboard">
+<article><div class="cardhead"><button data-go="Recent Alerts"><h2><i data-icon="pin"></i>Recent Alerts</h2></button><button data-go="Recent Alerts">View All</button></div>
+<table><thead><tr><th>Time</th><th>Account ID</th><th>Type</th><th>Risk Score</th></tr></thead><tbody id="alerts"></tbody></table></article>
+<article class="flow"><div class="cardhead"><button data-go="Transaction Flow"><h2><i data-icon="network"></i>Transaction Flow (Live)</h2><i data-icon="expand"></i></button></div>
+<div class="flowbody"><button data-go="Transaction Flow" aria-label="Explore regional flows"><canvas id="mini"></canvas></button><div class="mapkey"><button data-layer="normal"><i></i>Normal Flow</button><button data-layer="risk"><i></i>Suspicious Flow</button><button data-layer="bank"><i data-icon="bank"></i>Bank Node</button></div></div></article>
+<article><div class="cardhead"><button data-go="Distribution"><h2><i data-icon="account"></i>Account Type Distribution</h2><i data-icon="expand"></i></button></div>
+<div class="distribution"><div class="donut"><svg id="wheel" viewBox="0 0 120 120"></svg><button data-go="Distribution" id="ringLabel">150,234<small>Accounts</small></button></div><div id="keys"></div></div></article>
+<article><div class="cardhead"><button data-go="Risk scores"><h2>Risk Score Distribution</h2><i data-icon="expand"></i></button></div>
+<div class="chart"><div class="axis"><span>40K</span><span>30K</span><span>20K</span><span>10K</span><span>0</span></div><div class="bars" id="bars"></div></div></article>
+</section>
+</main>
+<section class="room" aria-label="360 degree transaction district" hidden>
+<canvas id="world" tabindex="0" aria-label="Drag or use arrow keys to orbit. Use plus and minus to zoom."></canvas><svg id="traceLines" aria-hidden="true"></svg><div id="labels"></div>
+<div class="orbits"><button class="back" data-go="Command Center"><i data-icon="bank"></i> Command Center</button><div class="trace-picker"><button data-trace="all" aria-pressed="true">All banks</button><button data-trace="0" aria-pressed="false">CH-0842</button><button data-trace="1" aria-pressed="false">CH-0917</button></div></div>
+<div id="chaininfo"></div>
+<div class="scene-controls"><button id="camOut" aria-label="Zoom out">−</button><button id="camIn" aria-label="Zoom in">+</button><button id="camReset">Reset view</button><button data-go="Mule Trace">Trace details</button></div>
+</section>
+<dialog id="drawer" aria-labelledby="panelTitle">
+<div class="dialoghead"><button id="prev" hidden>Back</button><small>CHAINRANK-AML &nbsp; / &nbsp; SIMULATION</small><button id="close" aria-label="Close panel">×</button></div>
+<h1 id="panelTitle"></h1><div id="panelBody"></div>
+</dialog>
+<script src="chains.js"></script><script src="symbols.js"></script><script src="command.js?v=10"></script><script src="offline/lobby.js"></script><script src="atrium.js?v=10"></script><script src="district.js"></script>
+</body></html>

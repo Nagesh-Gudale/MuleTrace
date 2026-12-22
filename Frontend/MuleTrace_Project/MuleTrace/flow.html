@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#040b16"><title>Transaction Flow | ChainRank-AML</title>
+<link rel="stylesheet" href="command.css"><link rel="stylesheet" href="flow.css">
+</head>
+<body>
+<header>
+<a class="brand" href="index.html" aria-label="ChainRank-AML command center"><i data-icon="bank"></i><span><strong>CHAINRANK-<span>AML</span></strong><small>FINANCIAL INTELLIGENCE PLATFORM</small></span></a>
+<nav aria-label="Main navigation">
+<a href="index.html"><i data-icon="node"></i>Overview</a>
+<a href="index.html?panel=Transaction+Network"><i data-icon="network"></i>Network</a>
+<a href="flow.html" class="active" aria-current="page"><i data-icon="globe"></i>Transaction Flow</a>
+<a href="index.html?panel=Account+Investigation"><i data-icon="account"></i>Investigate</a>
+<a href="index.html?panel=Risk+Reports"><i data-icon="file"></i>Reports</a>
+</nav>
+<div class="tools">
+<div class="search" id="searchBox"><button id="find" aria-label="Search"><i data-icon="search"></i></button><input id="query" autocomplete="off" aria-label="Search country, city, account or transaction" placeholder="Search country, city, transaction…"><button id="clear" hidden aria-label="Close search"><i data-icon="close"></i></button><div id="hits" hidden></div></div>
+<a class="bell" href="index.html?panel=Recent+Alerts" aria-label="Recent alerts"><i data-icon="bell"></i><sup>5</sup></a>
+<a class="profile" href="index.html?panel=Profile" aria-label="Profile and watchlist">P</a>
+</div>
+</header>
+<main>
+<section id="stage" aria-label="Transaction map">
+<div id="viewport">
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="planet" aria-hidden="true"></canvas>
+<canvas id="borders" aria-hidden="true"></canvas><canvas id="paths" aria-hidden="true"></canvas>
+<canvas id="traffic" tabindex="0" role="application" aria-label="Interactive transaction globe. Drag or use arrow keys to turn. Scroll, pinch or use plus and minus to zoom. Home returns to India. Search for a city or country to select it."></canvas>
+<div id="hint" hidden></div><div id="loading">Loading Earth…</div>
+</div>
+<div class="title">
+<div class="eyeline"><h1>Transaction Flow</h1><span class="sim">Simulation</span></div>
+<div class="views inset" aria-label="Map view">
+<button id="home" title="Focus on India" aria-pressed="true"><i data-icon="cross"></i>India</button>
+<button id="globe" title="View the globe" aria-pressed="false"><i data-icon="globe"></i>Globe</button>
+<button id="flat" title="View the entire world" aria-pressed="false"><i data-icon="map"></i>World map</button>
+</div>
+</div>
+<div id="stats" aria-label="Visible transfer summary"></div>
+<div class="mapTools inset">
+<button id="expand" aria-label="Expand map" title="Expand map"><i data-icon="expand"></i></button>
+<button id="tags" aria-pressed="true" aria-label="City labels" title="City labels"><i data-icon="tag"></i></button>
+<button id="spin" aria-pressed="false" aria-label="Auto-rotate globe" title="Auto-rotate globe"><i data-icon="spin"></i></button>
+<button id="zoomIn" aria-label="Zoom in" title="Zoom in"><i data-icon="plus"></i></button>
+<button id="zoomOut" aria-label="Zoom out" title="Zoom out"><i data-icon="minus"></i></button>
+<button id="reset" aria-label="Reset view" title="Reset view"><i data-icon="reset"></i></button>
+</div>
+<div class="key"><button data-filter="normal"><b></b>Normal</button><button data-filter="risk"><b></b>Suspicious</button>
+<button id="help" aria-label="Map information and controls" title="Map information and controls"><i data-icon="info"></i></button></div>
+<div id="tutorial">Drag to rotate <span>·</span> Scroll to zoom</div>
+<button class="mobile-feed inset" id="toFeed" aria-label="Open activity list"><i data-icon="pulse"></i><span>Activity</span></button>
+</section>
+<section class="rail sheet" aria-label="Transaction activity" id="activity">
+<div class="feedHead"><div class="feedTitle"><i data-icon="pulse"></i><h2>Transfer activity</h2><span id="count"></span><button id="csv" title="Download filtered transfers" aria-label="Export filtered transfers as CSV"><i data-icon="download"></i></button></div>
+<div class="filters inset"><button data-filter="all" aria-pressed="true">All</button><button data-filter="normal"><b></b>Normal</button><button data-filter="risk"><b></b>Suspicious</button></div>
+<div id="scope" hidden></div>
+</div>
+<div id="items" tabindex="0" aria-label="Transfers ordered by time"></div>
+<div id="status"></div>
+<div id="detail" hidden></div>
+</section>
+<section id="timeline" class="sheet" aria-label="Transfer timeline">
+<div class="timelineLeft"><button id="play" aria-label="Pause transaction animation" title="Pause transaction animation"><i data-icon="pause"></i></button>
+<div><div class="clock"><span id="clock"></span> <small>IST</small></div><button id="speed" aria-label="Playback speed" title="Change speed">1×</button></div></div>
+<div id="timePlot">
+<div id="histogram"></div><div id="tick"></div>
+<input type="range" min="0" max="1440" step="1" value="1440" id="scrub" aria-label="Show transfers up to this time">
+<div id="times"></div><div id="timeTip" hidden></div>
+</div>
+<div class="range"><select id="hours" aria-label="Time window"><option value="1">Last hour</option><option value="6">Last 6h</option><option value="12">Last 12h</option><option value="24" selected>Last 24h</option></select><i data-icon="chevron"></i><button id="latest">Latest</button></div>
+</section>
+</main>
+<dialog id="guide"><button id="closeGuide" aria-label="Close information"><i data-icon="close"></i></button>
+<h2>Exploring transaction flow</h2>
+<p>Drag the globe, then scroll or pinch to zoom. Use the arrow keys, + or − with the map focused. Home returns to India. World map shows both hemispheres together.</p>
+<p>Select a country, city or route to inspect its transfers. Search also accepts account numbers and transaction IDs. The blue and red trails move from sender to recipient.</p>
+<p>The timeline shows simulated transfers in Indian Standard Time. Drag the marker to replay a window up to the latest sample. Bar height shows transfer count. Red segments show suspicious transfers.</p>
+<p>Geography uses Natural Earth boundaries for illustration. Transactions and risk labels are simulated.</p>
+<a href="earth/credits.txt" target="_blank" rel="noopener">Map data and texture credits</a>
+</dialog>
+<script src="symbols.js"></script><script src="chains.js"></script>
+<script src="flows-data.js"></script><script src="offline/earth.js"></script><script src="planet.js"></script><script src="flow.js"></script>
+</body></html>
